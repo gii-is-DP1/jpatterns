@@ -4,7 +4,8 @@
 
 Todas las anotaciones de la biblioteca, dónde se pueden poner y sus atributos. Esta página se genera a partir de las
 anotaciones compiladas, así que es exacta. Todas las anotaciones se conservan en tiempo de ejecución
-(`RetentionPolicy.RUNTIME`) y ninguna la heredan las subclases.
+(`RetentionPolicy.RUNTIME`) y ninguna la heredan las subclases. Las anotaciones marcadas *(no existe en 0.0.1)* no
+están en la versión publicada en Maven Central.
 
 Atributos comunes (presentes en todas las anotaciones de patrón y de rol):
 
@@ -229,7 +230,7 @@ Atributos comunes (presentes en todas las anotaciones de patrón y de rol):
 | `@MementoPattern` | clases, interfaces y enums | – |
 | `@MementoPattern.Originator` | clases, interfaces y enums | – |
 | `@MementoPattern.Memento` | clases, interfaces y enums | – |
-| `@MementoPattern.MementoImpl` | clases, interfaces y enums | – |
+| `@MementoPattern.MementoImpl` **(no existe en 0.0.1)** | clases, interfaces y enums | – |
 | `@MementoPattern.Caretaker` | clases, interfaces y enums | – |
 
 ### ObserverPattern

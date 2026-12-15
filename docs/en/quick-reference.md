@@ -4,7 +4,8 @@
 
 Every annotation of the library, where it can be placed and its attributes. This page is generated from the
 compiled annotations, so it is exact. All the annotations are retained at runtime (`RetentionPolicy.RUNTIME`)
-and none of them is inherited by subclasses.
+and none of them is inherited by subclasses. Annotations marked *(not in 0.0.1)* do not exist in the version
+published in Maven Central.
 
 Common attributes (present in every pattern and role annotation):
 
@@ -229,7 +230,7 @@ Common attributes (present in every pattern and role annotation):
 | `@MementoPattern` | classes, interfaces and enums | – |
 | `@MementoPattern.Originator` | classes, interfaces and enums | – |
 | `@MementoPattern.Memento` | classes, interfaces and enums | – |
-| `@MementoPattern.MementoImpl` | classes, interfaces and enums | – |
+| `@MementoPattern.MementoImpl` **(not in 0.0.1)** | classes, interfaces and enums | – |
 | `@MementoPattern.Caretaker` | classes, interfaces and enums | – |
 
 ### ObserverPattern

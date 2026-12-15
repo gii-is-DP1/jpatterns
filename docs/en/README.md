@@ -6,6 +6,10 @@ JPatterns is a set of Java annotations to **document the design patterns you app
 it is, which role each class plays and why. The annotations do not change how your program behaves; they make the
 design explicit for your team-mates, your teachers and your future self, and they can be read by tools.
 
+> **Version:** use the original release `org.jpatterns:jpatterns:0.0.1` from Maven Central (see
+> [installation](installation.md)). Everything on this site works with it; the only annotation that does not exist in
+> 0.0.1 is marked as such.
+
 ## Start here
 
 1. [Installation](installation.md): add the library to your Maven or Gradle project.

@@ -1,5 +1,5 @@
-# Build configuration for https://jitpack.io (used by students to add the
-# dependency without installing anything). See docs/instalacion.md.
+# Build configuration for https://jitpack.io, prepared for a future release.
+# Students currently use org.jpatterns:jpatterns:0.0.1 from Maven Central.
 jdk:
   - openjdk17
 install:

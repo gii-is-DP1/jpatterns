@@ -341,8 +341,8 @@ You do not need to: you have *used* a pattern, not applied it. If your design de
 `comment` of your own class (for example, a `@Service` whose `@Transactional` methods rely on Spring's proxies).
 
 **Where is the Javadoc?**
-In the source code of each annotation (in English) and in the IDE: hover over an annotation to read it. You can
-also generate the HTML with `mvn javadoc:javadoc` (output in `target/site/apidocs`).
+In the IDE: hover over an annotation to read it. The Javadoc of version 0.0.1 is short (mainly the intent of each
+pattern); the complete documentation is on this site and in the source code of this repository.
 
 ---
 

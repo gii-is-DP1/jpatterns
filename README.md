@@ -24,7 +24,7 @@ the intent of the author. These annotations make that intent explicit, are check
 IDE and readable by tools.
 
 - 📘 **[Student documentation](docs/en/README.md)**: index of patterns and "which pattern do I need?" table.
-- 🛠️ [Installation](docs/en/installation.md) (Maven / Gradle, via JitPack).
+- 🛠️ [Installation](docs/en/installation.md) (Maven / Gradle).
 - 📖 [User guide](docs/en/user-guide.md): how the annotations work, best practices, common errors, reflection.
 - 🔎 [Quick reference](docs/en/quick-reference.md): every annotation, where it can be placed and its attributes.
 - 🧩 One page per pattern with intent, roles, class diagram, a complete example that compiles and runs, its use in
@@ -35,17 +35,13 @@ Adapter, Bridge, Composite, Decorator, Facade, Flyweight, Proxy, Chain of Respon
 Iterator, Mediator, Memento, Observer, State, Strategy, Template Method, Visitor), Business Delegate, Data Access
 Object, Model-View-Controller and Null Object.
 
-**Quick start** (Maven, through [JitPack](https://jitpack.io)):
+**Quick start** (Maven): use the original release in Maven Central.
 
 ```xml
-<repositories>
-  <repository><id>jitpack.io</id><url>https://jitpack.io</url></repository>
-</repositories>
-
 <dependency>
-  <groupId>com.github.gii-is-DP1</groupId>
+  <groupId>org.jpatterns</groupId>
   <artifactId>jpatterns</artifactId>
-  <version>v0.1.0</version>
+  <version>0.0.1</version>
 </dependency>
 ```
 
@@ -60,7 +56,7 @@ estructura de clases sin conocer la intención de quien los aplicó. Estas anota
 las comprueba el compilador, las muestra el IDE y las pueden leer las herramientas.
 
 - 📘 **[Documentación para estudiantes](docs/es/README.md)**: índice de patrones y tabla "¿qué patrón necesito?".
-- 🛠️ [Instalación](docs/es/instalacion.md) (Maven / Gradle, mediante JitPack).
+- 🛠️ [Instalación](docs/es/instalacion.md) (Maven / Gradle).
 - 📖 [Guía de uso](docs/es/guia-de-uso.md): cómo funcionan las anotaciones, buenas prácticas, errores típicos, reflexión.
 - 🔎 [Referencia rápida](docs/es/referencia-rapida.md): todas las anotaciones, dónde se pueden poner y sus atributos.
 - 🧩 Una página por patrón con la intención, los roles, el diagrama de clases, un ejemplo completo que compila y se
@@ -71,17 +67,13 @@ Singleton, Adapter, Bridge, Composite, Decorator, Facade, Flyweight, Proxy, Chai
 Interpreter, Iterator, Mediator, Memento, Observer, State, Strategy, Template Method, Visitor), Business Delegate,
 Data Access Object, Modelo-Vista-Controlador y Null Object.
 
-**Inicio rápido** (Maven, mediante [JitPack](https://jitpack.io)):
+**Inicio rápido** (Maven): usa la versión original publicada en Maven Central.
 
 ```xml
-<repositories>
-  <repository><id>jitpack.io</id><url>https://jitpack.io</url></repository>
-</repositories>
-
 <dependency>
-  <groupId>com.github.gii-is-DP1</groupId>
+  <groupId>org.jpatterns</groupId>
   <artifactId>jpatterns</artifactId>
-  <version>v0.1.0</version>
+  <version>0.0.1</version>
 </dependency>
 ```
 

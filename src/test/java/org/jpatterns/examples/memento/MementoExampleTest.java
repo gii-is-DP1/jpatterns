@@ -26,7 +26,7 @@ class TicTacToeBoard {
 
   void restore(BoardSnapshot snapshot) { cells = ((Snapshot) snapshot).copyOfCells(); }
 
-  @MementoPattern.MementoImpl(comment = "Wide interface, only accessible to the originator")
+  @MementoPattern.Memento(comment = "Implementation with the wide interface, only accessible to the originator")
   private static final class Snapshot implements BoardSnapshot {
     private final char[] savedCells;
 

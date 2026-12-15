@@ -7,6 +7,10 @@ patrón es, qué papel (rol) desempeña cada clase y por qué. Las anotaciones n
 hacen explícito el diseño para tus compañeros, tus profesores y para ti mismo dentro de unos meses, y además las
 pueden leer las herramientas.
 
+> **Versión:** usa la versión original `org.jpatterns:jpatterns:0.0.1` de Maven Central (ver
+> [instalación](instalacion.md)). Todo lo que hay en este sitio funciona con ella; la única anotación que no existe en
+> la 0.0.1 está señalada.
+
 ## Por dónde empezar
 
 1. [Instalación](instalacion.md): añadir la biblioteca a tu proyecto Maven o Gradle.

@@ -2,77 +2,13 @@
 
 **English** · [Español](../es/instalacion.md) · [Index](README.md) · [User guide](user-guide.md)
 
-JPatterns is a small jar with **no dependencies**. Its bytecode targets Java 8, so it works with any project on
-Java 8 or later (including Spring Boot 3 on Java 17/21). There are three ways to add it to your project.
+Use the original JPatterns release, **`org.jpatterns:jpatterns:0.0.1`**, published in Maven Central. It is a small
+jar with **no dependencies** and works in any Java project, including Spring Boot 3 on Java 17/21. Since it is in
+Maven Central, you do not need to add any repository.
 
-## Option A: JitPack (recommended)
+## Maven (`pom.xml`)
 
-[JitPack](https://jitpack.io) builds the library directly from this GitHub repository, so you do not need to
-install anything.
-
-### Maven (`pom.xml`)
-
-Add the JitPack repository (inside `<project>`) and the dependency (inside `<dependencies>`):
-
-```xml
-<repositories>
-  <repository>
-    <id>jitpack.io</id>
-    <url>https://jitpack.io</url>
-  </repository>
-</repositories>
-```
-
-```xml
-<dependency>
-  <groupId>com.github.gii-is-DP1</groupId>
-  <artifactId>jpatterns</artifactId>
-  <version>v0.1.0</version>
-</dependency>
-```
-
-### Gradle (`build.gradle`)
-
-```groovy
-repositories {
-    mavenCentral()
-    maven { url 'https://jitpack.io' }
-}
-
-dependencies {
-    implementation 'com.github.gii-is-DP1:jpatterns:v0.1.0'
-}
-```
-
-The version is the name of a release tag of this repository (`v0.1.0`). The first time somebody asks JitPack for a
-version it builds it, so the first download can take a minute.
-
-## Option B: build it and install it in your local Maven repository
-
-```bash
-git clone https://github.com/gii-is-DP1/jpatterns.git
-cd jpatterns
-mvn install
-```
-
-Then add the dependency without any extra repository:
-
-```xml
-<dependency>
-  <groupId>org.jpatterns</groupId>
-  <artifactId>jpatterns</artifactId>
-  <version>0.1.0</version>
-</dependency>
-```
-
-This works offline, but every member of the team (and the continuous integration server, if any) has to do it.
-
-## Option C: the original release in Maven Central
-
-The original JPatterns 0.0.1 was published in Maven Central in 2011. It is useful as a last resort, but it is
-**older than this repository**: it lacks later additions such as `@MementoPattern.MementoImpl`, the extended Javadoc
-and the metadata fixes of this fork (see [CHANGES.md](../../CHANGES.md)). Use it only if options A and B are not
-possible:
+Add the dependency inside `<dependencies>`:
 
 ```xml
 <dependency>
@@ -80,6 +16,14 @@ possible:
   <artifactId>jpatterns</artifactId>
   <version>0.0.1</version>
 </dependency>
+```
+
+## Gradle (`build.gradle`)
+
+```groovy
+dependencies {
+    implementation 'org.jpatterns:jpatterns:0.0.1'
+}
 ```
 
 ## Check that it works
@@ -93,9 +37,24 @@ import org.jpatterns.gof.FacadePattern;
 public class MatchSetupFacade { }
 ```
 
-`mvn compile` (or `./mvnw compile`) must finish without errors. In the IDE, hovering over `@FacadePattern` shows
-its documentation; if it does not, ask the IDE to download the sources of the dependencies (in IntelliJ: Maven
-tool window → *Download Sources and Documentation*; in VS Code / Eclipse it is usually automatic).
+`mvn compile` (or `./mvnw compile`) must finish without errors.
+
+## Documentation in the IDE
+
+Version 0.0.1 includes its original Javadoc, which is short (mainly the intent of each pattern). The IDE shows it
+when you hover over an annotation; if it does not, ask the IDE to download the sources of the dependencies (in
+IntelliJ: Maven tool window → *Download Sources and Documentation*; in VS Code / Eclipse it is usually automatic).
+The complete documentation (roles, where each annotation can be placed, examples...) is on this site.
+
+## Differences with the code of this repository
+
+Everything documented on this site works with version 0.0.1 (all the examples compile and run against it), with
+these exceptions:
+
+- `@MementoPattern.MementoImpl` does not exist in 0.0.1. Annotate the implementation of the memento with
+  `@MementoPattern.Memento` as well and explain it in `comment` (see [Memento](patterns/memento.md)).
+- The `related` patterns of `@MementoPattern` and `@BusinessDelegatePattern`, and the links of `@CommandPattern`, are
+  the original ones. This only matters if you read the `@DesignPattern` meta-annotation by reflection.
 
 ## Scope of the dependency
 

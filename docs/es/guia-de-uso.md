@@ -343,8 +343,8 @@ No hace falta: has *usado* un patrón, no lo has aplicado. Si tu diseño depende
 tu propia clase (por ejemplo, un `@Service` cuyos métodos `@Transactional` dependen de los proxies de Spring).
 
 **¿Dónde está el Javadoc?**
-En el código fuente de cada anotación (en inglés) y en el IDE: pasa el ratón por encima de una anotación para leerlo.
-También puedes generar el HTML con `mvn javadoc:javadoc` (se genera en `target/site/apidocs`).
+En el IDE: pasa el ratón por encima de una anotación para leerlo. El Javadoc de la versión 0.0.1 es breve (sobre todo
+la intención de cada patrón); la documentación completa está en este sitio y en el código fuente de este repositorio.
 
 ---
 

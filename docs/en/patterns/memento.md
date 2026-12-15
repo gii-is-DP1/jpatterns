@@ -32,7 +32,7 @@ An object (originator) produces a snapshot of its own state (memento) that someo
 | `@MementoPattern` | The pattern as a whole (see below) | classes, interfaces and enums | – |
 | `@MementoPattern.Originator` | Creates mementos of its current state and uses them to restore itself. | classes, interfaces and enums | – |
 | `@MementoPattern.Memento` | The *narrow* interface of the snapshot seen by the caretaker (it exposes nothing, or almost nothing). | classes, interfaces and enums | – |
-| `@MementoPattern.MementoImpl` | The implementation of the memento that stores the state; only the originator can access it (typically a private nested class). | classes, interfaces and enums | – |
+| `@MementoPattern.MementoImpl` **(not in 0.0.1)** | The implementation of the memento that stores the state; only the originator can access it (typically a private nested class). **Not available in JPatterns 0.0.1** (the version in Maven Central): there, annotate the implementation with `@MementoPattern.Memento` as well and explain it in `comment`, as the example does. | classes, interfaces and enums | – |
 | `@MementoPattern.Caretaker` | Keeps the mementos (e.g. an undo stack) but never operates on or examines their content. | classes, interfaces and enums | – |
 
 All the annotations also accept `participants` (`Class[]`) and `comment` (`String`); see [common attributes](../user-guide.md#common-attributes).
@@ -55,7 +55,7 @@ classDiagram
   }
   class BoardSnapshot { <<@Memento>> }
   class Snapshot {
-    <<@MementoImpl>>
+    <<@Memento>>
     -savedCells char[]
   }
   class UndoStack {
@@ -104,7 +104,7 @@ class TicTacToeBoard {
 
   void restore(BoardSnapshot snapshot) { cells = ((Snapshot) snapshot).copyOfCells(); }
 
-  @MementoPattern.MementoImpl(comment = "Wide interface, only accessible to the originator")
+  @MementoPattern.Memento(comment = "Implementation with the wide interface, only accessible to the originator")
   private static final class Snapshot implements BoardSnapshot {
     private final char[] savedCells;
 

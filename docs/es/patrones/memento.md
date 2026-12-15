@@ -32,7 +32,7 @@ Un objeto (originador) produce una instantánea de su propio estado (memento) qu
 | `@MementoPattern` | El patrón en su conjunto (ver abajo) | clases, interfaces y enums | – |
 | `@MementoPattern.Originator` | Crea mementos de su estado actual y los usa para restaurarse. | clases, interfaces y enums | – |
 | `@MementoPattern.Memento` | La interfaz *estrecha* de la instantánea que ve el cuidador (no expone nada, o casi nada). | clases, interfaces y enums | – |
-| `@MementoPattern.MementoImpl` | La implementación del memento que guarda el estado; solo el originador puede acceder a ella (normalmente una clase anidada privada). | clases, interfaces y enums | – |
+| `@MementoPattern.MementoImpl` **(no existe en 0.0.1)** | La implementación del memento que guarda el estado; solo el originador puede acceder a ella (normalmente una clase anidada privada). **No existe en JPatterns 0.0.1** (la versión de Maven Central): en ella, anota también la implementación con `@MementoPattern.Memento` y explícalo en `comment`, como hace el ejemplo. | clases, interfaces y enums | – |
 | `@MementoPattern.Caretaker` | Guarda los mementos (p. ej. una pila de deshacer) pero nunca opera con su contenido ni lo examina. | clases, interfaces y enums | – |
 
 Todas las anotaciones admiten además `participants` (`Class[]`) y `comment` (`String`); ver [atributos comunes](../guia-de-uso.md#atributos-comunes).
@@ -55,7 +55,7 @@ classDiagram
   }
   class BoardSnapshot { <<@Memento>> }
   class Snapshot {
-    <<@MementoImpl>>
+    <<@Memento>>
     -savedCells char[]
   }
   class UndoStack {
@@ -104,7 +104,7 @@ class TicTacToeBoard {
 
   void restore(BoardSnapshot snapshot) { cells = ((Snapshot) snapshot).copyOfCells(); }
 
-  @MementoPattern.MementoImpl(comment = "Wide interface, only accessible to the originator")
+  @MementoPattern.Memento(comment = "Implementation with the wide interface, only accessible to the originator")
   private static final class Snapshot implements BoardSnapshot {
     private final char[] savedCells;
 

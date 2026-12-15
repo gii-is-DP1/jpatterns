@@ -32,8 +32,10 @@ import java.lang.annotation.*;
  * <li>{@link Memento} (on classes, interfaces and enums): The <em>narrow</em> interface of the
  * snapshot seen by the caretaker (it exposes nothing, or almost nothing).</li>
  * <li>{@link MementoImpl} (on classes, interfaces and enums): The implementation of the memento
- * that stores the state; only the originator can access it (typically a private nested
- * class).</li>
+ * that stores the state; only the originator can access it (typically a private nested class).
+ * <b>Not available in JPatterns 0.0.1</b> (the version in Maven Central): there, annotate the
+ * implementation with <code>&#64;MementoPattern.Memento</code> as well and explain it in
+ * <code>comment</code>, as the example does.</li>
  * <li>{@link Caretaker} (on classes, interfaces and enums): Keeps the mementos (e.g. an undo
  * stack) but never operates on or examines their content.</li>
  * </ul>
@@ -63,7 +65,7 @@ import java.lang.annotation.*;
  *
  *   void restore(BoardSnapshot snapshot) { cells = ((Snapshot) snapshot).copyOfCells(); }
  *
- *   &#64;MementoPattern.MementoImpl(comment = "Wide interface, only accessible to the originator")
+ *   &#64;MementoPattern.Memento(comment = "Implementation with the wide interface, only accessible to the originator")
  *   private static final class Snapshot implements BoardSnapshot {
  *     private final char[] savedCells;
  *
@@ -179,13 +181,10 @@ public @interface MementoPattern {
   /**
    * <b>MementoImpl</b> role of the {@link MementoPattern Memento} pattern: The implementation of
    * the memento that stores the state; only the originator can access it (typically a private
-   * nested class).
+   * nested class). <b>Not available in JPatterns 0.0.1</b> (the version in Maven Central): there,
+   * annotate the implementation with <code>&#64;MementoPattern.Memento</code> as well and explain
+   * it in <code>comment</code>, as the example does.
    * <p>Can be placed on: classes, interfaces and enums.
-   * <p>Example:
-   * <pre>
-   * &#64;MementoPattern.MementoImpl(comment = "Wide interface, only accessible to the originator")
-   * private static final class Snapshot implements BoardSnapshot { ... }
-   * </pre>
    * @see MementoPattern
    */
   @Retention(RetentionPolicy.RUNTIME)

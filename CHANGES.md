@@ -31,5 +31,5 @@ unchanged. / No se ha añadido, eliminado ni cambiado ninguna anotación, atribu
 - Updated Maven plugins; removed the `oss-parent` parent POM.
 - Tests use JUnit 4.13.2 only; the EasyMock/cglib jars in `lib/` (which fail on JDK 17+) were removed and the only
   test that used them now uses JDK dynamic proxies.
-- `jitpack.yml` so that the library can be consumed from JitPack.
+- `jitpack.yml`: build configuration prepared for a future release (not used by the documentation yet).
 - Removed IntelliJ workspace files (`jpatterns.iml`, `jpatterns.iws`) and the plain-text `README`.
