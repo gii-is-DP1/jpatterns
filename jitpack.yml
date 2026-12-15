@@ -1,0 +1,6 @@
+# Build configuration for https://jitpack.io (used by students to add the
+# dependency without installing anything). See docs/instalacion.md.
+jdk:
+  - openjdk17
+install:
+  - mvn -B -DskipTests install

@@ -1,10 +1,13 @@
 package org.jpatterns.gof;
 
-import static org.easymock.EasyMock.*;
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertTrue;
 import org.junit.Test;
 
 import java.io.*;
+import java.lang.reflect.InvocationHandler;
+import java.lang.reflect.Method;
+import java.lang.reflect.Proxy;
 import java.sql.*;
 
 /**
@@ -103,18 +106,38 @@ public class TemplateMethodTest {
   public void databaseResourcesAreSetupUsedAndClosed() throws Exception {
     final String[] params = {"sql"};
     final int rows = 1;
-
-    final Statement statement = createMock(Statement.class);
-    expect(statement.executeUpdate(params[0])).andReturn(rows);
-    statement.close();
-    expectLastCall().once();
-    final Connection con = createMock(Connection.class);
-    expect(con.createStatement()).andReturn(statement);
-
-    replay(con, statement);
+    // Hand-written test doubles (java.lang.reflect.Proxy) instead of a mocking
+    // library, so the build has no dependency besides JUnit.
+    final boolean[] statementClosed = {false};
+    final Statement statement = stub(Statement.class, new InvocationHandler() {
+      public Object invoke(Object proxy, Method m, Object[] args) {
+        if (m.getName().equals("executeUpdate") && params[0].equals(args[0])) {
+          return rows;
+        }
+        if (m.getName().equals("close")) {
+          statementClosed[0] = true;
+          return null;
+        }
+        throw new AssertionError("Unexpected call: " + m);
+      }
+    });
+    final Connection con = stub(Connection.class, new InvocationHandler() {
+      public Object invoke(Object proxy, Method m, Object[] args) {
+        if (m.getName().equals("createStatement") && args == null) {
+          return statement;
+        }
+        throw new AssertionError("Unexpected call: " + m);
+      }
+    });
 
     final DBHelper dbHelper = new DBHelper(con);
     assertEquals((Integer) rows, dbHelper.run(params));
-    verify(con, statement);
+    assertTrue("tearDown() must close the statement", statementClosed[0]);
+  }
+
+  private static <T> T stub(Class<T> type, InvocationHandler handler) {
+    return type.cast(Proxy.newProxyInstance(
+        TemplateMethodTest.class.getClassLoader(), new Class<?>[]{type},
+        handler));
   }
 }
